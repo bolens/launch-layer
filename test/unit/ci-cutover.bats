@@ -56,6 +56,9 @@ assert f'node:{minimum_node}-bookworm-slim@sha256:' in native_hub
 assert '$(cat .node-version)' in native_hub
 assert '- name: minimum-node' in native_hub
 assert native_hub.count('bash scripts/woodpecker-linux.sh hub') == 2
+# The full ShellCheck source graph exceeds the smaller runner's per-job memory.
+assert '  runner: lin01' in block(native_shell, 'labels', 0)
+assert 'bash scripts/woodpecker-linux.sh shell' in native_shell
 assert '- name: minimum-python' in native_shell
 assert 'python:3.9-slim-bookworm@sha256:' in native_shell
 assert 'bats test/unit/mcp.bats' in native_shell

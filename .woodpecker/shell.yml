@@ -2,6 +2,8 @@
 labels:
   platform: linux/amd64
   backend: docker
+  # Full ShellCheck source analysis exceeds the 3 GiB container limit on lin02.
+  runner: lin01
 clone:
   git:
     image: docker.io/woodpeckerci/plugin-git@sha256:9802cb7852dcf31f9c5c1d1ddeadfb9002d4fae85751f7b6a792eedb267bcc59
